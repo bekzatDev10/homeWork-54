@@ -1,6 +1,7 @@
 import './App.css'
-import getRandomIndex from './randomIndex/randomIndexForGame';
+import getRandomIndex from './components/randomIndex/randomIndexForGame';
 import {useState} from "react";
+
 type Cells  = {
   hasItem:boolean;
   clicked:boolean;
@@ -8,8 +9,11 @@ type Cells  = {
 const App = () => {
 
     const createItem = ():Cells[] => {
+
     const cells: Cells[] = [];
+
        for (let i = 0; i < 36; i++) {
+
           cells.push(
               {
                 hasItem:false,
@@ -17,6 +21,7 @@ const App = () => {
               }
           );
        }
+
       const randomIndex = getRandomIndex(cells.length);
        cells[randomIndex].hasItem = true;
        return cells;
@@ -25,17 +30,30 @@ const App = () => {
     const [cells, setCells] = useState<Cells[]>(createItem);
 
 
+    const clickedCell = (clickedIndex: number) => {
+        const copyCells = [...cells];
+        const copyCell = { ...copyCells[clickedIndex] };
 
+        copyCell.clicked = true;
+        copyCells[clickedIndex] = copyCell;
+
+        setCells(copyCells);
+    };
+    console.log(cells);
   return (
-      <div className="App">
+      <div className="cellsContainer">
 
-          {cells.map((_,index) => (
+          {cells.map((cell,index) => (
               <button
+                  className={cell.clicked ? 'cell-button clicked' : 'cell-button'}
+                  onClick={() => clickedCell(index)}
                   type={"button"}
-                  key={index}>
-                  {index + 1}
+                  key={index}
+              >
               </button>
+
           ))}
+
 
       </div>
   )
