@@ -1,15 +1,15 @@
 import './App.css'
 import getRandomIndex from './randomIndex/randomIndexForGame';
+import {useState} from "react";
 type Cells  = {
   hasItem:boolean;
   clicked:boolean;
 }
 const App = () => {
 
-  const createItem = ():Cells[] => {
+    const createItem = ():Cells[] => {
     const cells: Cells[] = [];
        for (let i = 0; i < 36; i++) {
-
           cells.push(
               {
                 hasItem:false,
@@ -22,9 +22,21 @@ const App = () => {
        return cells;
   }
 
+    const [cells, setCells] = useState<Cells[]>(createItem);
+
+
 
   return (
       <div className="App">
+
+          {cells.map((_,index) => (
+              <button
+                  type={"button"}
+                  key={index}>
+                  {index + 1}
+              </button>
+          ))}
+
       </div>
   )
 }
