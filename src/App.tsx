@@ -1,4 +1,5 @@
 import './App.css'
+import getRandomIndex from './randomIndex/randomIndexForGame';
 type Cells  = {
   hasItem:boolean;
   clicked:boolean;
@@ -16,9 +17,18 @@ const App = () => {
               }
           );
        }
+      const randomIndex = getRandomIndex(cells.length);
+       cells[randomIndex].hasItem = true;
        return cells;
   }
+
+
+  return (
+      <div className="App">
+      </div>
+  )
 }
+
 
 
 
