@@ -28,15 +28,17 @@ const App = () => {
   const [cells, setCells] = useState<Cell[]>(createItem);
 
   const clickedCell = (clickedIndex: number) => {
-    const copyCells = [...cells];
-    const copyCell = { ...copyCells[clickedIndex] };
+    if (cells[clickedIndex].clicked === false) {
+      const copyCells = [...cells];
+      const copyCell = { ...copyCells[clickedIndex] };
 
-    copyCell.clicked = true;
-    copyCells[clickedIndex] = copyCell;
+      copyCell.clicked = true;
+      copyCells[clickedIndex] = copyCell;
 
-    setAttems(prev => prev + 1);
-    setCells(copyCells);
-  };
+      setAttems(prev => prev + 1);
+      setCells(copyCells);
+
+  }};
 
   const handleReset = () => {
     setAttems(0);
