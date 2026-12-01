@@ -1,65 +1,55 @@
 import './App.css'
 import getRandomIndex from './components/randomIndex/randomIndexForGame';
-import {useState} from "react";
+import { useState } from "react";
+import CounterAttems from "./components/counterAttems/counterAttems.tsx";
+import ButtonReset from './components/buttonReset/buttonReset';
+import GameBoard from "./components/gameBoard/gameBoard.tsx";
+import type { Cell } from './types/types';
 
-type Cells  = {
-  hasItem:boolean;
-  clicked:boolean;
-}
+
 const App = () => {
+  const [attems, setAttems] = useState(0);
 
-    const createItem = ():Cells[] => {
+  const createItem = (): Cell[] => {
+    const cells: Cell[] = [];
 
-    const cells: Cells[] = [];
+    for (let i = 0; i < 36; i++) {
+      cells.push({
+        hasItem: false,
+        clicked: false,
+      });
+    }
 
-       for (let i = 0; i < 36; i++) {
-
-          cells.push(
-              {
-                hasItem:false,
-                clicked:false,
-              }
-          );
-       }
-
-      const randomIndex = getRandomIndex(cells.length);
-       cells[randomIndex].hasItem = true;
-       return cells;
+    const randomIndex = getRandomIndex(cells.length);
+    cells[randomIndex].hasItem = true;
+    return cells;
   }
 
-    const [cells, setCells] = useState<Cells[]>(createItem);
+  const [cells, setCells] = useState<Cell[]>(createItem);
 
+  const clickedCell = (clickedIndex: number) => {
+    const copyCells = [...cells];
+    const copyCell = { ...copyCells[clickedIndex] };
 
-    const clickedCell = (clickedIndex: number) => {
-        const copyCells = [...cells];
-        const copyCell = { ...copyCells[clickedIndex] };
+    copyCell.clicked = true;
+    copyCells[clickedIndex] = copyCell;
 
-        copyCell.clicked = true;
-        copyCells[clickedIndex] = copyCell;
+    setAttems(prev => prev + 1);
+    setCells(copyCells);
+  };
 
-        setCells(copyCells);
-    };
-    console.log(cells);
+  const handleReset = () => {
+    setAttems(0);
+    setCells(createItem);
+  }
+
   return (
-      <div className="cellsContainer">
-
-          {cells.map((cell,index) => (
-              <button
-                  className={cell.clicked ? 'cell-button clicked' : 'cell-button'}
-                  onClick={() => clickedCell(index)}
-                  type={"button"}
-                  key={index}
-              >
-              </button>
-
-          ))}
-
-
-      </div>
+    <>
+      <GameBoard cells={cells} clickedCell={clickedCell} />
+      <CounterAttems attems={attems} />
+      <ButtonReset handleReset={handleReset} />
+    </>
   )
 }
-
-
-
 
 export default App
